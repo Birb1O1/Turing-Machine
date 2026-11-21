@@ -4,11 +4,34 @@ import java.util.Arrays;
 
 /*
 101 - Should output [1, 0, 1]
-1,0,1 - Should output [1, 0, 1]
-1, 0, 1 - Should output [1, 0, 1]
-1 1 - Should output [1, B, 1]
-Empty - Should output [B] 
+1,0,1 - Should output [1,,,0,,,1]
+1, 0, 1 - Should output [1, ,, 0, ,, 1]]
+1 1 - Should output [REJECTED]
+Empty - Should output [_] 
 */
+
+/*
+Fields
+
+cells: an ArrayList<String>, one character per cell
+head: an int, starting at 0
+
+
+Constructor (takes the raw input string)
+
+each character becomes its own cell, using split("")
+empty input gives one _ cell (watch out for the "" trap)
+whitespace is rejected before Tape is built: App checks it and asks again
+
+
+Methods
+
+read(): returns the symbol in the current cell
+write(s): replaces the current cell. It never inserts or shifts cells, and writing _ erases.
+moveRight(): if the head would step past the end, add a _ cell first, then move
+moveLeft(): move left, or stay put if already at 0
+getHead(): returns the head index (the display needs it)
+display: shows a row of indices, a row of cells, and a head marker under the current cell. It has to show every nonblank cell. */
 
 public class Tape
 {
@@ -23,21 +46,16 @@ public class Tape
     {
         this.tp = input;
 
-        if (tp.isEmpty())
+        System.out.println(tp);
+
+        if (tp.contains(""))
         {
-            tp.add("B");
+            System.out.println("EXECTUED");
+            tp.set(0, "_");
         }
-        else
+        else (tp.contains(" "))
         {
-            for (int i = 0; i < tp.size(); i++)
-            {
-                String temp = tp.get(i);
-                if (temp == "")
-                {
-                    tp.set(i, "B");
-                }
-                System.out.println(temp);
-            }
+            System.out.println("Kupal ka");
         }
     }
 
