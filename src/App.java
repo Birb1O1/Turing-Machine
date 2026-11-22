@@ -1,6 +1,7 @@
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.io.File;
+import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
@@ -30,7 +31,7 @@ public class App
         }
     }
 
-    static boolean isNotAFile (File f)
+    static boolean isNotFile (File f)
     {
         if (f.exists() && f.isFile())
         {
@@ -46,21 +47,38 @@ public class App
     {
         System.out.println("Turing Machine Simulator!");
 
-        System.out.println("Please enter the path to the input file:");
-
         java.util.Scanner scanner = new java.util.Scanner(System.in);
-        String inputTxt = scanner.nextLine();
-        
-        File f = new File(inputTxt);
 
-        while(isNotAFile(f) == true)
+        
+        boolean loaded = false;
+        List<String> lines = null;
+
+        while(!loaded)
         {
-            System.out.println("The file that you entered does not exist or may be a folder. Please try again.");
-            inputTxt = scanner.nextLine();
-            f = new File(inputTxt);
+            System.out.println("Please input a '.txt' file within the folder.");
+            String inputTxt = scanner.nextLine();
+            File f = new File(inputTxt);
+            
+            if(isNotFile(f))
+            {
+                System.out.println("File was not found/the input could have been a folder.");
+
+                continue;
+            }
+
+            try 
+            {
+                lines = Files.readAllLines(Path.of(inputTxt));
+                loaded = true;
+            } 
+            catch (IOException e) 
+            {
+                System.out.println("Couldn't read this file type. Please try again.");
+                continue;
+            }
         }
 
-        List<String> lines = Files.readAllLines(Path.of(inputTxt));
+        System.out.println(lines);
 
         // Enter the input for the tape here.
         System.out.println("Please enter the tape you would like to use:");
