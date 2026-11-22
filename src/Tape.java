@@ -2,13 +2,6 @@ import java.util.ArrayList;
 import java.util.Arrays;
 
 
-/*
-101 - Should output [1, 0, 1]
-1,0,1 - Should output [1,,,0,,,1]
-1, 0, 1 - Should output [1, ,, 0, ,, 1]]
-1 1 - Should output [REJECTED]
-Empty - Should output [_] 
-*/
 
 /*
 Fields
@@ -36,34 +29,53 @@ display: shows a row of indices, a row of cells, and a head marker under the cur
 public class Tape
 {
     private ArrayList<String> tp = new ArrayList<String>();
-
-    public Tape ()
-    {
-        System.out.println("No array list received for Tape.");
-    }
+    private int head = 0;
 
     public Tape (ArrayList<String> input)
     {
         this.tp = input;
+    }
 
-        if (tp.contains(""))
+    public void moveLeft()
+    {   
+        if (head != 0)
         {
-            System.out.println("EXECTUED");
-            tp.set(0, "_");
+            head = head - 1;
         }
-        else if (tp.contains(" ") )
+    }
+
+    public void moveRight()
+    {
+        head = head + 1;
+
+        if (head >= tp.size())
         {
-            do
-            {
-                System.out.println("Rejected please call again");
-                
-            }
-            while(tp.contains(" "));
+            tp.add("_");
         }
+    }
+
+    public int getHead()
+    {
+        return head;
+    }
+
+    public String read()
+    {
+        return tp.get(head);
+    }
+
+    public void write(String s)
+    {
+        tp.set(head, s);
     }
 
     public void printInput()
     {
         System.out.println(tp);
+    }
+
+    public void display()
+    {
+        
     }
 }
