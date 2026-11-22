@@ -46,16 +46,19 @@ public class Tape
     {
         this.tp = input;
 
-        System.out.println(tp);
-
         if (tp.contains(""))
         {
             System.out.println("EXECTUED");
             tp.set(0, "_");
         }
-        else (tp.contains(" "))
+        else if (tp.contains(" ") )
         {
-            System.out.println("Kupal ka");
+            do
+            {
+                System.out.println("Rejected please call again");
+                
+            }
+            while(tp.contains(" "));
         }
     }
 
