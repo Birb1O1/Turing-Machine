@@ -37,6 +37,7 @@ public class App
         java.util.Scanner scanner = new java.util.Scanner(System.in);
         String inputTxt = scanner.nextLine();
         
+        
 
         // Enter the input for the tape here.
         System.out.println("Please enter the tape you would like to use:");
@@ -59,13 +60,10 @@ public class App
 
 
         //Initial Turing Machine Code
-        tp.printInput();
-        System.out.println(tp.read());
-        tp.moveRight();
-        System.out.println(tp.read());
-        tp.moveRight();
-        System.out.println(tp.read());
-        tp.moveRight();
-        System.out.println(tp.read());
+        tp.display();
+
+        
+
+        scanner.close();
     }
 }

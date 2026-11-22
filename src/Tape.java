@@ -1,16 +1,13 @@
 import java.util.ArrayList;
-import java.util.Arrays;
-
-
 
 /*
 Fields
 
-cells: an ArrayList<String>, one character per cell
-head: an int, starting at 0
+cells: an ArrayList<String>, one character per cell  DONE//
+head: an int, starting at 0  DONE//
 
 
-Constructor (takes the raw input string)
+Constructor (takes the raw input string) 
 
 each character becomes its own cell, using split("")
 empty input gives one _ cell (watch out for the "" trap)
@@ -76,6 +73,45 @@ public class Tape
 
     public void display()
     {
+        System.out.printf("%-8s", "Index:");
+
+        for (int i = 0; i < tp.size(); i++)
+        {
+            System.out.printf("%-5d", i);
+        }
         
+        System.out.printf("%n");
+        
+
+        System.out.printf("%-8s", "Symbol:");
+
+        for (int i = 0; i < tp.size(); i++)
+        {
+            System.out.printf("%-5s", tp.get(i));
+        }
+        
+        System.out.printf("%n");
+        
+
+        System.out.printf("%-8s", "Head:");
+
+        for (int i = 0; i < tp.size(); i++)
+        {
+            if(i == head)
+            {
+                System.out.printf("%-5s", "^");
+            }
+            else
+            {
+                System.out.printf("%-5s", " ");
+            }
+        }
+
+        System.out.printf("%n");
+
+        System.out.printf("Head is at index " + head);
+
+        System.out.printf("%n");
+        //For future purposes, print what the next command is going to be here. System.out.printf("The next command will be " + function());
     }
 }
