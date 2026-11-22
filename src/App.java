@@ -1,6 +1,9 @@
 import java.util.ArrayList;
 import java.util.Arrays;
-
+import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.List;
 
 
 public class App 
@@ -13,7 +16,6 @@ public class App
         {
             if(Character.isWhitespace(s.charAt(i)) ==  true)
             {
-                System.out.println("WHITESPACE");
                 whiteSpaceDetected = true;
             }
         }
@@ -28,6 +30,18 @@ public class App
         }
     }
 
+    static boolean isNotAFile (File f)
+    {
+        if (f.exists() && f.isFile())
+        {
+            return false;
+        }
+        else
+        {
+            return true;
+        }
+    }
+
     public static void main(String[] args) throws Exception 
     {
         System.out.println("Turing Machine Simulator!");
@@ -37,7 +51,16 @@ public class App
         java.util.Scanner scanner = new java.util.Scanner(System.in);
         String inputTxt = scanner.nextLine();
         
-        
+        File f = new File(inputTxt);
+
+        while(isNotAFile(f) == true)
+        {
+            System.out.println("The file that you entered does not exist or may be a folder. Please try again.");
+            inputTxt = scanner.nextLine();
+            f = new File(inputTxt);
+        }
+
+        List<String> lines = Files.readAllLines(Path.of(inputTxt));
 
         // Enter the input for the tape here.
         System.out.println("Please enter the tape you would like to use:");
@@ -62,7 +85,7 @@ public class App
         //Initial Turing Machine Code
         tp.display();
 
-        
+
 
         scanner.close();
     }
