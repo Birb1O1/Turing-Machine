@@ -1,3 +1,4 @@
-public class Validate {
-    
+public class Validate 
+{
+        
 }

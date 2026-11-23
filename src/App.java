@@ -78,7 +78,7 @@ public class App
             }
         }
 
-        System.out.println(lines);
+        //Validate takes the input
 
         // Enter the input for the tape here.
         System.out.println("Please enter the tape you would like to use:");

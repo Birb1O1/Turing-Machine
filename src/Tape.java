@@ -29,7 +29,7 @@ public class Tape
         }
     }
 
-    public int getHead()
+    public int TgetHead()
     {
         return head;
     }
