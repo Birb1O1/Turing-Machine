@@ -1,5 +1,3 @@
-WRITE X
-GOTO z
-GOTO y
-
-IF _ GOTO z
+scan: RIGHT
+loop: LEFT
+poop:

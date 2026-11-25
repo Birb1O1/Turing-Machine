@@ -82,8 +82,13 @@ public class App
         Validate test = new Validate(lines);
 
         test.pass1();
+        System.out.println(test.isValid() + " | " + test.getReason());
 
         //Validate takes the input
+
+
+        // ALL TAPE INPUTS BEYOND THIS LINE
+
 
         // Enter the input for the tape here.
         System.out.println("Please enter the tape you would like to use:");
