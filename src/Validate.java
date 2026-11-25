@@ -36,6 +36,11 @@ public class Validate
         return reason;
     }
 
+    public String errorMessage()
+    {
+        return reason;
+    }
+
     public void pass1()
     {
         int counter = 0;
@@ -136,7 +141,6 @@ public class Validate
                 errorLine = i + 1;
                 valid = false;
                 reason = "Unknown command at line " + getErrorLine() + ", titled: '" + command + "'";
-                System.out.println(isValid() + " | " + reason);
                 return;
             }
         }

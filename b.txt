@@ -1,0 +1,2 @@
+scan: RIGHT
+scan: LEFT
