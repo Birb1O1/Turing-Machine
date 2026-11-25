@@ -1,3 +1,1 @@
-scan: RIGHT
-loop: LEFT
-poop:
+scan: right

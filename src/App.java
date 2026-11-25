@@ -82,39 +82,42 @@ public class App
         Validate test = new Validate(lines);
 
         test.pass1();
-        System.out.println(test.isValid() + " | " + test.getReason());
-
-        //Validate takes the input
-
-
-        // ALL TAPE INPUTS BEYOND THIS LINE
-
-
-        // Enter the input for the tape here.
-        System.out.println("Please enter the tape you would like to use:");
-        String inputTape = scanner.nextLine();
-
-        while(hasWhiteSpace(inputTape) == true)
+        if (test.isValid() == true)
         {
-            System.out.println("Rejected: Whitespace detected, please try again.");
-            inputTape = scanner.nextLine();
+            test.pass2();
+
+
+
+            // ALL TAPE INPUTS BEYOND THIS LINE
+
+            // Enter the input for the tape here.
+            System.out.println("Please enter the tape you would like to use:");
+            String inputTape = scanner.nextLine();
+
+            while(hasWhiteSpace(inputTape) == true)
+            {
+                System.out.println("Rejected: Whitespace detected, please try again.");
+                inputTape = scanner.nextLine();
+            }
+
+            ArrayList<String> tapeInput = new ArrayList<String>(Arrays.asList(inputTape.split("")));
+
+            if (tapeInput.contains(""))
+            {
+                tapeInput.set(0, "_");
+            }
+            
+            Tape tp = new Tape(tapeInput); 
+
+
+            //Initial Turing Machine Code
+            tp.display();
+
+            scanner.close();
         }
-
-        ArrayList<String> tapeInput = new ArrayList<String>(Arrays.asList(inputTape.split("")));
-
-        if (tapeInput.contains(""))
+        else
         {
-            tapeInput.set(0, "_");
+            System.out.println("Pass 1 failed.");
         }
-        
-        Tape tp = new Tape(tapeInput); 
-
-
-        //Initial Turing Machine Code
-        tp.display();
-
-
-
-        scanner.close();
     }
 }

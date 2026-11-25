@@ -8,7 +8,10 @@ public class Validate
     private HashMap<String, Integer> labelLines = new HashMap<>();
 
     private ArrayList<Instruction> ins = new ArrayList<>();
+
     private List<String> lines = null;
+    private List<String> commands = List.of("RIGHT", "LEFT", "IF", "GOTO", "WRITE", "HALT");
+    
     private int errorLine = 0;
     private boolean valid = true;
     private String reason = "";
@@ -90,12 +93,51 @@ public class Validate
 
                 }
 
-                for (int y = 0; y < tokens.length; y++)
-                {      
-                    System.out.println(tokens[y]);
+                counter++;
+            }
+        }
+    }
+
+    public void pass2()
+    {
+        String label = "";
+        int cmd = 0;
+        String command = "";
+
+        for (int i = 0; i < lines.size(); i++)
+        {
+            String trimmed = lines.get(i).trim();
+            label = "";
+
+            if (trimmed.isEmpty())
+            {
+                continue;
+            }
+            else
+            {
+                String[] tokens = trimmed.split("\\s+");
+
+                if (tokens[0].endsWith(":"))
+                {
+                    label = tokens[0].substring(0, tokens[0].length() - 1);
+                    cmd = 1;
+                    command = tokens[cmd];
                 }
 
-                counter++;
+                else
+                {
+                    cmd = 0;
+                    command = tokens[cmd];
+                }
+            }
+
+            if (!commands.contains(command))
+            {
+                errorLine = i + 1;
+                valid = false;
+                reason = "Unknown command at line " + getErrorLine() + ", titled: '" + command + "'";
+                System.out.println(isValid() + " | " + reason);
+                return;
             }
         }
     }
