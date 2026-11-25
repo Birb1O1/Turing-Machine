@@ -16,7 +16,7 @@ public class Instruction
         this.arg1 = ag1;
         this.arg2 = ag2;
     }
-
+    
     public int IgetLine()
     {
         return line;

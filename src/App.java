@@ -78,6 +78,11 @@ public class App
             }
         }
 
+        System.out.println(lines);
+        Validate test = new Validate(lines);
+
+        test.pass1();
+
         //Validate takes the input
 
         // Enter the input for the tape here.
