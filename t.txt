@@ -1,1 +1,1 @@
-scan: right
+RIGHT x

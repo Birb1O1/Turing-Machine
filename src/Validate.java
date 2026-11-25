@@ -1,16 +1,18 @@
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class Validate 
 {
     private HashMap<String, Integer> labels = new HashMap<>();
     private HashMap<String, Integer> labelLines = new HashMap<>();
 
+    private Map<String, Integer> commands = Map.of("RIGHT", 0, "LEFT", 0, "HALT", 0, "WRITE", 1, "GOTO", 1, "IF", 3);
+
     private ArrayList<Instruction> ins = new ArrayList<>();
 
     private List<String> lines = null;
-    private List<String> commands = List.of("RIGHT", "LEFT", "IF", "GOTO", "WRITE", "HALT");
     
     private int errorLine = 0;
     private boolean valid = true;
@@ -134,14 +136,26 @@ public class Validate
                     cmd = 0;
                     command = tokens[cmd];
                 }
-            }
 
-            if (!commands.contains(command))
-            {
-                errorLine = i + 1;
-                valid = false;
-                reason = "Unknown command at line " + getErrorLine() + ", titled: '" + command + "'";
-                return;
+                if (!commands.containsKey(command))
+                {
+
+                    errorLine = i + 1;
+                    valid = false;
+                    reason = "Unknown command at line " + getErrorLine() + ", titled: '" + command + "'";
+                    return;
+
+                }
+
+                if(tokens.length - cmd - 1 != commands.get(command))
+                {
+                    errorLine = i + 1;
+                    valid = false;
+                    int count = commands.get(command);
+                    int result = tokens.length - cmd - 1;
+                    reason = "Wrong argument count at line " + getErrorLine() + ": " + command + " needs " + count + ", found " + result; 
+                    return;
+                }
             }
         }
     }

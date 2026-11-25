@@ -1,2 +1,5 @@
-scan: RIGHT
-scan: LEFT
+scan: IF _ GOTO append
+RIGHT
+GOTO scan
+append: WRITE 1
+HALT
