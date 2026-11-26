@@ -33,7 +33,7 @@ public class Validate
         return valid;
     }
 
-    public HashMap<String, Integer> getLabel()
+    public HashMap<String, Integer> getLabels()
     {
         return labels;
     }
