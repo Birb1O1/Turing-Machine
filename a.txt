@@ -1,0 +1,21 @@
+loop: IF _ GOTO done
+IF 1 GOTO check1
+RIGHT
+GOTO loop
+
+check1: RIGHT
+IF 1 GOTO check0
+GOTO loop
+
+check0: RIGHT
+IF 0 GOTO replace
+LEFT
+GOTO loop
+
+replace: LEFT
+LEFT
+WRITE x
+RIGHT
+WRITE x
+
+done: HALT

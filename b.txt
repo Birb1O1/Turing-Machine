@@ -1,4 +1,9 @@
-   
-      
-         
-           
+RIGHT
+RIGHT
+WRITE x
+RIGHT
+WRITE y
+LEFT
+LEFT
+WRITE z
+HALT

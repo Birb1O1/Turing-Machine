@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.util.Arrays;
 
 
 public class Tape
@@ -9,6 +10,16 @@ public class Tape
     public Tape (ArrayList<String> input)
     {
         this.tp = input;
+    }
+
+    public Tape (String input)
+    {
+        this.tp = new ArrayList<String>(Arrays.asList(input.split("")));
+
+        if (tp.contains(""))
+        {
+            tp.set(0, "_");
+        }
     }
 
     public void moveLeft()

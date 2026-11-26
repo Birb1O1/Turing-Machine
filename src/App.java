@@ -105,18 +105,52 @@ public class App
                     inputTape = scanner.nextLine();
                 }
 
-                ArrayList<String> tapeInput = new ArrayList<String>(Arrays.asList(inputTape.split("")));
+                Tape tp = new Tape(inputTape); 
 
-                if (tapeInput.contains(""))
+                Line machine = new Line(test.getIns(), test.getLabels(), tp);
+
+                int limit = 0;
+                boolean gotLimit = false;
+
+                while(!gotLimit)
                 {
-                    tapeInput.set(0, "_");
-                }
-                
-                Tape tp = new Tape(tapeInput); 
+                    System.out.println("Please enter a positive integer to set the limit of steps for the machine, or press 'ENTER' to use the default settings.");
+                    String inputLimit = scanner.nextLine();
 
+                    if (inputLimit.isEmpty())
+                    {
+                        limit = 10000;
+                        gotLimit = true;
+                    }
+                    else
+                    {
+                        try
+                        {
+                            limit = Integer.parseInt(inputLimit);
+
+                            if (limit <= 0)
+                            {
+                                System.out.println("Must be a positive number, please try again.");
+                            }
+                            else
+                            {
+                                gotLimit = true;
+                            }
+                        }
+                        catch (NumberFormatException e)
+                        {
+                            System.out.println("Input was not an integer. Please try again.");
+                            continue;
+                        }
+                    }
+                }
+
+                machine.run(limit);
 
                 //Initial Turing Machine Code
                 tp.display();
+
+                System.out.println(machine.getStatus() + ", " + machine.getSteps());
 
                 scanner.close();
             }

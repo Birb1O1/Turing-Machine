@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 
 public class Line 
@@ -24,6 +25,34 @@ public class Line
         this.tape = tp;
     }
 
+    public String getStatus()
+    {
+        return status;
+    }
+
+    public int getPC()
+    {
+        return pc;
+    }
+
+    public int getSteps()
+    {
+        return steps;
+    }
+
+    public void run(int limit)
+    {
+        while (status.equals("RUNNING") && steps < limit)
+        {
+            step();
+        }
+
+        if (status.equals("RUNNING"))
+        {
+            status = "LIMIT REACHED";
+        }
+    }
+
     public void step()
     {
         if (!status.equals("RUNNING"))
@@ -34,42 +63,50 @@ public class Line
         {
             Instruction card = cards.get(pc);
 
-            if (card.equals("LEFT"))
+            if (card.IgetCommand().equals("LEFT"))
             {
                 tape.moveLeft();
                 pc = pc + 1;
             }
-            else if (card.equals("RIGHT"))
+            else if (card.IgetCommand().equals("RIGHT"))
             {
                 tape.moveRight();
                 pc = pc + 1;
             }
-            else if (card.equals("HALT"))
+            else if (card.IgetCommand().equals("HALT"))
             {
                 status = "HALTED";
-                pc = pc + 1;
             }
 
-            else if (card.equals("WRITE"))
+            else if (card.IgetCommand().equals("WRITE"))
             {
                 tape.write(card.IgetArg1());
                 pc = pc + 1;
             }
 
-            else if (card.equals("GOTO"))
+            else if (card.IgetCommand().equals("GOTO"))
             {
                 pc = labels.get(card.IgetArg1());
             }
 
-            else if (card.equals("IF"))
+            else if (card.IgetCommand().equals("IF"))
             {
-                
+                if (tape.read().equals(card.IgetArg1()))
+                {
+                    pc = labels.get(card.IgetArg2());
+                }
+                else
+                {
+                    pc = pc + 1;
+                }
             }
 
             steps++;
 
             if (pc >= cards.size())
             {
+                // Gets called if no HALT is stopping the code from checking the next line.
+
                 status = "ERROR";
             }
         }
