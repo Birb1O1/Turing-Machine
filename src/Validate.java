@@ -33,6 +33,11 @@ public class Validate
         return valid;
     }
 
+    public HashMap<String, Integer> getLabel()
+    {
+        return labels;
+    }
+
     public String getReason() 
     {
         return reason;
@@ -43,6 +48,11 @@ public class Validate
         return reason;
     }
 
+    public ArrayList<Instruction> getIns() 
+    {
+        return ins;
+    }
+
     public void pass1()
     {
         int counter = 0;
@@ -50,20 +60,27 @@ public class Validate
 
         for (int i = 0; i < lines.size(); i++)
         {
+            // Get one line at a time from this string. 
             String trimmed = lines.get(i).trim();
 
             if (trimmed.isEmpty())
             {
+                // Blank line
                 continue;
             }
             else
             {
+                // Cleans the token from any spacebars and isolates each word
+
                 String [] tokens = trimmed.split("\\s+");
 
+                // Checks whether the first token is a label or not.
                 if (tokens[0].endsWith(":"))
                 {
+                    // Checks if the label follows the exact format and always starts with a letter.
                     if (!tokens[0].matches("[A-Za-z][A-Za-z0-9_]*:"))
                     {
+                        // Rejected
                         errorLine = i + 1;
                         reason = "Label: '" + tokens[0] + "' in line " + getErrorLine() + " is a malformed label. (must start with a letter, then letters, digits or _)";
                         valid = false;
@@ -72,10 +89,15 @@ public class Validate
 
                     else
                     {
+                        // Safe
+
+                        //Chops off the ":" from the label for checking.
                         label = tokens[0].substring(0, tokens[0].length() - 1);
 
+                        // Checks if the label already exists and prints out what label duplicated in which line, and where its original one is.
                         if (labels.containsKey(label))
                         {
+                            // Label duplicated
                             errorLine = i + 1;
                             reason = "Label: '" + tokens[0] + "' in line " + getErrorLine() + " is a duplicate of the label on line " + labelLines.get(label);
                             valid = false;
@@ -83,8 +105,13 @@ public class Validate
                         }
                         else
                         {
+                            // Label is not a duplicate.
+
+                            // Checks if the label has any following commands or arguments "scan: RIGHT" -> accepted, "scan:" -> rejected.
                             if (tokens.length < 2)
                             {
+                                // Rejected
+
                                 errorLine = i + 1;
                                 reason = "Label: '" + tokens[0] + "' in line " + getErrorLine() + " doesn't have any following commands or arguments.";
                                 valid = false;
@@ -92,6 +119,8 @@ public class Validate
                             }
                             else
                             {
+                                // Accepted, labels get stored in "labels", and what line they're on is stored in "labelLines".
+
                                 labels.put(label, counter);
                                 labelLines.put(label, i + 1);
                             }
@@ -103,19 +132,33 @@ public class Validate
                 counter++;
             }
         }
+
+        if (counter == 0)
+        {
+            reason = "The program file is empty.";
+            valid = false;
+        }
     }
+
+
 
     public void pass2()
     {
         String label = "";
         int cmd = 0;
         String command = "";
+        String target = "";
+        String arg1 = "";
+        String arg2 = "";
 
         for (int i = 0; i < lines.size(); i++)
         {
             String trimmed = lines.get(i).trim();
-            label = "";
+            label = "";     // Resets the label for every loop so that not all contain a label.
+            arg1 = "";
+            arg2 = "";
 
+            //If true, then it means that it's a blank line. Then just continues the loop.
             if (trimmed.isEmpty())
             {
                 continue;
@@ -124,6 +167,8 @@ public class Validate
             {
                 String[] tokens = trimmed.split("\\s+");
 
+
+                // Checks if the command is on the first token or not.
                 if (tokens[0].endsWith(":"))
                 {
                     label = tokens[0].substring(0, tokens[0].length() - 1);
@@ -137,6 +182,7 @@ public class Validate
                     command = tokens[cmd];
                 }
 
+                // Checks if the command is an existing and real command.
                 if (!commands.containsKey(command))
                 {
 
@@ -147,6 +193,7 @@ public class Validate
 
                 }
 
+                // Checks if there's a extra/lacking argument in the code line.
                 if(tokens.length - cmd - 1 != commands.get(command))
                 {
                     errorLine = i + 1;
@@ -156,7 +203,77 @@ public class Validate
                     reason = "Wrong argument count at line " + getErrorLine() + ": " + command + " needs " + count + ", found " + result; 
                     return;
                 }
+
+                // Checks if the symbols in the WRITE or IF command are only 1.
+                if ((command.equals("WRITE") || command.equals("IF")) && tokens[cmd + 1].length() != 1)
+                {
+                    errorLine = i + 1;
+                    valid = false;
+                    reason = command + " needs a single-character symbol, found '" + tokens[cmd + 1] + "' at line: " + getErrorLine();
+                    return;
+                }
+
+                if (command.equals("WRITE"))
+                {
+                    arg1 = tokens[cmd + 1];
+                }
+
+                // Checks if the IF command contains a GOTO afterwards
+                if (command.equals("IF"))
+                {
+                    if (!tokens[cmd + 2].equals("GOTO"))
+                    {
+                        // Does not contain
+                        errorLine = i + 1;
+                        valid = false;
+                        reason = "IF command must contain a GOTO, found '" + tokens[cmd + 2] + "' at line: " + getErrorLine();
+                        return;
+                    }
+                    else
+                    {
+                        // Validate if the target of GOTO exists and get what line it is on.
+
+                        target = tokens[cmd + 3];
+
+                        if (!labels.containsKey(target))
+                        {
+                            errorLine = i + 1;
+                            reason = "Target jump titled: '" + target + "' on line: " + getErrorLine() + " is not an existing label.";
+                            valid = false;
+                            return;
+                        }
+                        else
+                        {
+                            arg2 = target;
+                        }
+                    }
+
+                    arg1 = tokens[cmd + 1];
+                }
+
+                if (command.equals("GOTO"))
+                {
+                    // Validate if the target of GOTO exists and get what line it is on.
+
+                    target = tokens[cmd + 1];
+
+                    if (!labels.containsKey(target))
+                    {
+                        errorLine = i + 1;
+                        reason = "Target jump titled: '" + target + "' on line: " + getErrorLine() + " is not an existing label.";
+                        valid = false;
+                        return;
+                    }
+                    else
+                    {
+                        arg1 = target;
+                    }
+                }
+
+                ins.add(new Instruction(i + 1, label, command, arg1, arg2));
             }
         }
+
+
     }
 }

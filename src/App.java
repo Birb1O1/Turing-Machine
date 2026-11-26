@@ -88,6 +88,11 @@ public class App
 
             if (test.isValid() == true)
             {
+                /*for(Instruction x : test.getIns())
+                {
+                    System.out.println(x.IgetLine() + ", " + x.IgetLabel() + ", " + x.IgetCommand() + ", " + x.IgetArg1() + ", " + x.IgetArg2());
+                }*/
+
                 // ALL TAPE INPUTS BEYOND THIS LINE
 
                 // Enter the input for the tape here.
