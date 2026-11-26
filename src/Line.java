@@ -1,5 +1,4 @@
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.HashMap;
 
 public class Line 
@@ -38,6 +37,17 @@ public class Line
     public int getSteps()
     {
         return steps;
+    }
+
+    public String getNext()
+    {
+        if (pc >= cards.size())
+        {
+            return "Status: " + getStatus() + " | Steps: " + getSteps() + " | Next: none (ran past the last instruction without HALT).";
+        }
+        Instruction card = cards.get(pc);
+
+        return "Status: " + getStatus() + " | Steps: " + getSteps() + " | Next: Line " + card.IgetLine() + " " + card.IgetCommand() + " " + card.IgetArg1() + " " + card.IgetArg2();
     }
 
     public void run(int limit)

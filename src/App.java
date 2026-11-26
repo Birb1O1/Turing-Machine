@@ -1,5 +1,3 @@
-import java.util.ArrayList;
-import java.util.Arrays;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -88,11 +86,6 @@ public class App
 
             if (test.isValid() == true)
             {
-                /*for(Instruction x : test.getIns())
-                {
-                    System.out.println(x.IgetLine() + ", " + x.IgetLabel() + ", " + x.IgetCommand() + ", " + x.IgetArg1() + ", " + x.IgetArg2());
-                }*/
-
                 // ALL TAPE INPUTS BEYOND THIS LINE
 
                 // Enter the input for the tape here.
@@ -144,13 +137,55 @@ public class App
                         }
                     }
                 }
-
-                machine.run(limit);
-
                 //Initial Turing Machine Code
-                tp.display();
 
-                System.out.println(machine.getStatus() + ", " + machine.getSteps());
+                boolean quit = false;
+
+                while (!quit)
+                {
+                    tp.display();
+                    System.out.println(machine.getNext());
+                    System.out.println("[S] Step - [R] Run - [X] Reset - [Q] Quit");
+                    String userInpt = scanner.nextLine();
+                    userInpt = userInpt.toUpperCase();
+                    
+                    if (userInpt.equals("S"))
+                    {
+                        if (!machine.getStatus().equals("RUNNING"))
+                        {
+                            System.out.println("Machine is " + machine.getStatus() + ". Press X to reset before running again.");
+                        }
+                        else
+                        {
+                            machine.step();
+                        }
+                    }
+                    else if (userInpt.equals("R"))
+                    {
+                        if (!machine.getStatus().equals("RUNNING"))
+                        {
+                            System.out.println("Machine is " + machine.getStatus() + ". Press X to reset before running again.");
+                        }
+                        else
+                        {
+                            machine.run(limit);
+                        }
+                    }
+                    else if (userInpt.equals("X"))
+                    {
+                        tp = new Tape(inputTape); 
+                        machine = new Line(test.getIns(), test.getLabels(), tp);
+                    }
+                    else if (userInpt.equals("Q"))
+                    {
+                        System.out.println("Thank you for using this Turing Machine. I hope you enjoyed!");
+                        quit = true;
+                    }
+                    else
+                    {
+                        System.out.println("Please input one of the letters within the menu.");
+                    }
+                }
 
                 scanner.close();
             }

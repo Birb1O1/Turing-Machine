@@ -101,6 +101,5 @@ public class Tape
         System.out.printf("Head is at index " + head);
 
         System.out.printf("%n");
-        //For future purposes, print what the next command is going to be here. System.out.printf("The next command will be " + function());
     }
 }
