@@ -38,11 +38,6 @@ public class Validate
         return labels;
     }
 
-    public String getReason() 
-    {
-        return reason;
-    }
-
     public String errorMessage()
     {
         return reason;

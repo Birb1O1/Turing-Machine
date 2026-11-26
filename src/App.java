@@ -53,7 +53,7 @@ public class App
 
         while(!loaded)
         {
-            System.out.println("Please input a '.txt' file within the folder.");
+            System.out.println("Enter the program file path (relative to the project folder):");
             String inputTxt = scanner.nextLine();
             File f = new File(inputTxt);
             
@@ -76,7 +76,6 @@ public class App
             }
         }
 
-        System.out.println(lines);
         Validate test = new Validate(lines);
 
         test.pass1();
@@ -137,7 +136,6 @@ public class App
                         }
                     }
                 }
-                //Initial Turing Machine Code
 
                 boolean quit = false;
 
@@ -186,8 +184,6 @@ public class App
                         System.out.println("Please input one of the letters within the menu.");
                     }
                 }
-
-                scanner.close();
             }
             else
             {
@@ -198,5 +194,7 @@ public class App
         {
             System.out.println(test.errorMessage());
         }
+
+        scanner.close();
     }
 }
